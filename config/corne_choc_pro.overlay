@@ -1,0 +1,15 @@
+/*
+ * Bluetooth profile indicator.
+ *
+ * While the Function layer is held, the LED under Q/W/E shows the active
+ * profile: solid = connected, pulsing = connecting, fast blink = unpaired,
+ * slow blink = bonded but not connected.
+ */
+/ {
+    bt_profile_leds: bt_profile_leds {
+        compatible = "zmk,bt-profile-leds";
+        layer = <3>;
+        profile-leds = <17 12 11>;   /* Q, W, E on the left half */
+        brightness = <20>;
+    };
+};

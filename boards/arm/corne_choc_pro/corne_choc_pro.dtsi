@@ -14,10 +14,6 @@
 
 #include "corne_choc_pro-layouts.dtsi"
 
-&default_layout {
-    transform = <&default_transform>;
-};
-
 &five_col_layout {
     transform = <&five_col_transform>;
 };

@@ -1,0 +1,6 @@
+name: zmk-bt-profile-leds
+build:
+  cmake: .
+  kconfig: Kconfig
+  settings:
+    dts_root: .

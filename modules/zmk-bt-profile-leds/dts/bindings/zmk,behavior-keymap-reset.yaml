@@ -1,0 +1,9 @@
+description: Clear the keymap stored in settings and reload the compiled keymap
+
+compatible: "zmk,behavior-keymap-reset"
+
+properties:
+  "#binding-cells":
+    type: int
+    required: true
+    const: 0

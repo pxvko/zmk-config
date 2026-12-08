@@ -1,0 +1,39 @@
+description: Bluetooth profile indicator drawn on one LED of the underglow strip
+
+compatible: "zmk,bt-profile-leds"
+
+properties:
+  layer:
+    type: int
+    required: true
+    description: Layer id (not index) that shows the indicator while active.
+
+  profile-leds:
+    type: array
+    required: true
+    description: LED chain index for each profile, in profile order.
+
+  brightness:
+    type: int
+    default: 20
+    description: Maximum brightness percentage for the indicator.
+
+  connected-color:
+    type: int
+    default: 0x00C800
+    description: Solid color while connected (0xRRGGBB).
+
+  connecting-color:
+    type: int
+    default: 0xFF8800
+    description: Pulsing color while connecting.
+
+  pairing-color:
+    type: int
+    default: 0x0064FF
+    description: Fast blink color while the profile is unpaired/advertising.
+
+  waiting-color:
+    type: int
+    default: 0x00C800
+    description: Slow blink color when bonded but not connected.
