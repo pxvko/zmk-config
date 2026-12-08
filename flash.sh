@@ -11,7 +11,7 @@ set -euo pipefail
 uf2="${1:?usage: flash.sh <firmware.uf2>}"
 [ -f "$uf2" ] || { echo "no such file: $uf2" >&2; exit 1; }
 
-for _ in $(seq 1 120); do
+for _ in $(seq 1 300); do
   for d in /run/media/"$USER"/* /media/"$USER"/*; do
     [ -d "$d" ] || continue
     if [ -f "$d/INFO_UF2.TXT" ]; then

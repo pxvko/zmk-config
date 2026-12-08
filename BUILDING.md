@@ -27,8 +27,8 @@ Firmware: `~/zmk/build/5col-left/zephyr/zmk.uf2` and
 
 ## Flash
 
-Put a half into the UF2 bootloader (double-tap reset, or hold Function and
-press `C`), wait for the `NICENANO` drive, then:
+Put a half into the UF2 bootloader by double-tapping its reset button, wait
+for the `KEEBART` drive, then:
 
 ```sh
 ~/zmk-config/flash.sh ~/zmk/build/5col-left/zephyr/zmk.uf2
@@ -44,15 +44,17 @@ press `C`), wait for the `NICENANO` drive, then:
   * `Q/W/E` = select Bluetooth profile 0/1/2
   * `A/S/D` = forget profile 0/1/2 (select it, clear its bond; it starts
     advertising for a new host)
-  * `Z` = clear all profiles
-  * `C` = bootloader
-  * `X` = clear the keymap saved in settings and reload this compiled keymap
   * inner keys = underglow toggle / effect next / effect previous
+  * right side = F1-F9
 * `Navigation + B` = ZMK Studio unlock (same position as before).
+* There is deliberately no bootloader/keymap-reset/clear-all key on the
+  Function layer.
 
 ZMK Studio edits are stored in the keyboard's settings and override the
-compiled keymap. Use git + `build.sh` as the source of truth; if the two
-diverge, press `Function + X` to reset the stored keymap to the firmware.
+compiled keymap. Use git + `build.sh` as the source of truth. If the two
+diverge, clear the stored keymap over USB with the Studio RPC
+(`core.resetSettings`, which only resets the keymap). The module still
+contains an unbound `&keymap_reset` behavior if a key is ever wanted.
 
 The previous live keymap (46 positions, captured with the Studio RPC before
 the conversion) is in `backups/zmk-studio-keymap-2026-12-08.json`, and the old
