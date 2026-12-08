@@ -53,8 +53,7 @@ for the `KEEBART` drive, then:
 ZMK Studio edits are stored in the keyboard's settings and override the
 compiled keymap. Use git + `build.sh` as the source of truth. If the two
 diverge, clear the stored keymap over USB with the Studio RPC
-(`core.resetSettings`, which only resets the keymap). The module still
-contains an unbound `&keymap_reset` behavior if a key is ever wanted.
+(`core.resetSettings`, which only resets the keymap).
 
 The previous live keymap (46 positions, captured with the Studio RPC before
 the conversion) is in `backups/zmk-studio-keymap-2026-12-08.json`, and the old
@@ -62,8 +61,10 @@ source is in `backups/corne_choc_pro.keymap.46col`.
 
 ## Bluetooth profile LEDs
 
-Module: `modules/zmk-bt-profile-leds`, node in
-`config/corne_choc_pro.overlay`.
+Module: the repo's own `zephyr/` module (`zephyr/module.yml`,
+`zephyr/src/bt_profile_leds.c`, bindings in `dts/bindings/`), with the node in
+`config/corne_choc_pro.overlay`. This keeps the repo self-contained for the
+GitHub Actions build, which uses the repo root as `ZMK_EXTRA_MODULES`.
 
 While the Function layer is held, the LED under the active profile key shows:
 

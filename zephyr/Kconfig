@@ -9,12 +9,3 @@ menuconfig ZMK_BT_PROFILE_LEDS
       Show the active Bluetooth profile on a single underglow LED while a
       momentary layer is held. Solid when connected, pulsing while connecting,
       fast blink when unpaired, slow blink when bonded but not connected.
-
-config ZMK_BEHAVIOR_KEYMAP_RESET
-    bool "Reset keymap to firmware default"
-    default y
-    depends on DT_HAS_ZMK_BEHAVIOR_KEYMAP_RESET_ENABLED
-    depends on ZMK_KEYMAP_SETTINGS_STORAGE
-    help
-      Add the &keymap_reset behavior, which clears the keymap saved in
-      settings (including names and order) and reloads the compiled keymap.

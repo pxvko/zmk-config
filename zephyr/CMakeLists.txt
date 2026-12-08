@@ -1,0 +1,1 @@
+zephyr_library_sources_ifdef(CONFIG_ZMK_BT_PROFILE_LEDS src/bt_profile_leds.c)

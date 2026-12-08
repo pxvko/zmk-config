@@ -1,2 +1,0 @@
-zephyr_library_sources_ifdef(CONFIG_ZMK_BT_PROFILE_LEDS src/bt_profile_leds.c)
-zephyr_library_sources_ifdef(CONFIG_ZMK_BEHAVIOR_KEYMAP_RESET src/behavior_keymap_reset.c)
