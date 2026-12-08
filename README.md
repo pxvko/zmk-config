@@ -132,9 +132,11 @@ then and what happened to them:
   and the profile indicator drives the strip directly.
 - **Idle 5 min / sleep 1 h** - not adopted; ZMK's defaults (30 s / 15 min) save
   more battery, which matters more here.
-- **`config/*.conf` extras** - optional, not enabled: `CONFIG_ZMK_USB_BOOT=y`
-  (BIOS/UEFI), `CONFIG_ZMK_POINTING_SMOOTH_SCROLLING=y` (smoother scrolling),
-  `CONFIG_ZMK_RGB_UNDERGLOW_AUTO_OFF_IDLE=y` (RGB safety net).
+- **`config/*.conf` extras** - `CONFIG_ZMK_USB_BOOT=y` is enabled in
+  `config/corne_choc_pro.conf` for BIOS/UEFI and pre-boot password prompts.
+  Not enabled: `CONFIG_ZMK_POINTING_SMOOTH_SCROLLING=y` (limited Linux benefit,
+  needs `MOVE_*` bindings), `CONFIG_ZMK_RGB_UNDERGLOW_AUTO_OFF_IDLE=y` (RGB is
+  off permanently).
 
 ## CI
 
