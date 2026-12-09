@@ -13,6 +13,16 @@ properties:
     required: true
     description: LED chain index for each profile, in profile order.
 
+  usb-led:
+    type: int
+    default: 1
+    description: LED chain index shown while USB is the active output.
+
+  usb-color:
+    type: int
+    default: 0xFFFFFF
+    description: Solid color while USB is the active output (0xRRGGBB).
+
   brightness:
     type: int
     default: 20

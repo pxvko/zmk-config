@@ -23,6 +23,7 @@
 
 #include <drivers/ext_power.h>
 #include <zmk/ble.h>
+#include <zmk/endpoints.h>
 #include <zmk/event_manager.h>
 #include <zmk/events/ble_active_profile_changed.h>
 #include <zmk/events/layer_state_changed.h>
@@ -44,6 +45,8 @@ static const uint32_t profile_leds[] = DT_PROP(NODE, profile_leds);
 #define COLOR_CONNECTING DT_PROP(NODE, connecting_color)
 #define COLOR_PAIRING DT_PROP(NODE, pairing_color)
 #define COLOR_WAITING DT_PROP(NODE, waiting_color)
+#define USB_LED DT_PROP(NODE, usb_led)
+#define COLOR_USB DT_PROP(NODE, usb_color)
 
 #define STRIP_LEN DT_PROP(STRIP_NODE, chain_length)
 
@@ -60,6 +63,7 @@ static struct led_rgb pixels[STRIP_LEN];
 
 enum phase {
     PHASE_OFF,
+    PHASE_USB,
     PHASE_CONNECTED,
     PHASE_CONNECTING,
     PHASE_PAIRING,
@@ -106,17 +110,23 @@ static struct led_rgb scaled_color(uint32_t rgb, uint8_t pct) {
     };
 }
 
-static void write_frame(uint32_t color, uint8_t pattern) {
-    int idx = active_profile_index();
+static bool usb_selected(void) {
+    return zmk_endpoints_selected().transport == ZMK_TRANSPORT_USB;
+}
 
+static void write_led(int led, uint32_t color, uint8_t pattern) {
     memset(pixels, 0, sizeof(pixels));
-    if (idx >= 0) {
-        pixels[profile_leds[idx]] =
-            scaled_color(color, (uint8_t)(MAX_BRIGHTNESS * pattern / 100));
+    if (led >= 0 && led < STRIP_LEN) {
+        pixels[led] = scaled_color(color, (uint8_t)(MAX_BRIGHTNESS * pattern / 100));
     }
     if (device_is_ready(strip)) {
         led_strip_update_rgb(strip, pixels, STRIP_LEN);
     }
+}
+
+static void write_profile_frame(uint32_t color, uint8_t pattern) {
+    int idx = active_profile_index();
+    write_led(idx >= 0 ? (int)profile_leds[idx] : -1, color, pattern);
 }
 
 static void stop_showing(void) {
@@ -140,6 +150,13 @@ static void stop_showing(void) {
 }
 
 static void refresh_phase(void) {
+    if (usb_selected()) {
+        phase = PHASE_USB;
+        return;
+    }
+    if (phase == PHASE_USB) {
+        phase = PHASE_WAITING;
+    }
     if (zmk_ble_active_profile_is_open()) {
         phase = PHASE_PAIRING;
         if (!layer_active) {
@@ -203,10 +220,15 @@ static void frame_work_handler(struct k_work *work) {
     }
 
     tick++;
-    if ((tick % 5) == 0) {
+    if ((tick % 5) == 0 || usb_selected() != (phase == PHASE_USB)) {
         refresh_phase();
     }
     if (phase == PHASE_OFF) {
+        return;
+    }
+    if (phase == PHASE_USB) {
+        write_led(USB_LED, COLOR_USB, 100);
+        k_work_reschedule(&frame_work, K_MSEC(40));
         return;
     }
 
@@ -235,7 +257,7 @@ static void frame_work_handler(struct k_work *work) {
         break;
     }
 
-    write_frame(color, pattern);
+    write_profile_frame(color, pattern);
     k_work_reschedule(&frame_work, K_MSEC(40));
 }
 
@@ -253,6 +275,8 @@ static int layer_listener(const zmk_event_t *eh) {
         } else {
             refresh_phase();
         }
+    } else if (phase == PHASE_USB) {
+        stop_showing();
     } else if (phase == PHASE_CONNECTING || (linger && k_uptime_get() < linger_until)) {
         /* keep showing until the connection resolves */
     } else {
@@ -271,6 +295,13 @@ static int ble_listener(const zmk_event_t *eh) {
     }
 
     connecting_until = k_uptime_get() + 10000;
+    if (usb_selected()) {
+        phase = PHASE_USB;
+        if (layer_active) {
+            k_work_reschedule(&frame_work, K_MSEC(0));
+        }
+        return ZMK_EV_EVENT_BUBBLE;
+    }
     if (!layer_active) {
         return ZMK_EV_EVENT_BUBBLE;
     }

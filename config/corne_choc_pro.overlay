@@ -10,6 +10,8 @@
         compatible = "zmk,bt-profile-leds";
         layer = <3>;
         profile-leds = <17 12 11>;   /* Q, W, E on the left half */
+        usb-led = <1>;              /* B */
+        usb-color = <0xFFFFFF>;
         brightness = <20>;
     };
 };

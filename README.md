@@ -35,6 +35,7 @@ Quick summary:
 - Function layer (hold the left-most thumb, layer id 3):
   - `Q/W/E` select Bluetooth profile 0/1/2
   - `A/S/D` forget profile 0/1/2 (select it, clear its bond, then it advertises)
+  - `B` toggles the output between USB and Bluetooth
   - inner keys toggle the underglow and step the effect
   - right side is F1-F9
 - Navigation + `B` unlocks ZMK Studio.
@@ -47,15 +48,29 @@ the connection state:
 
 | State | LED |
 | --- | --- |
-| connected | solid green |
+| USB is the active output | B solid white |
+| connected (BLE) | solid green |
 | switching / connecting | pulsing amber |
 | unpaired (advertising) | fast blue blink |
 | bonded, not connected | slow green blink |
 
 Only one LED is lit, and the LED power rail is only enabled while the layer is
 held, so it costs essentially nothing in battery. The mapping is in
-`config/corne_choc_pro.overlay` (`profile-leds = <17 12 11>` for Q/W/E). If a
-different key lights, adjust those three LED-chain indexes.
+`config/corne_choc_pro.overlay` (`profile-leds = <17 12 11>` for Q/W/E,
+`usb-led = <1>` for B). If a different key lights, adjust those indexes.
+
+## USB vs Bluetooth
+
+ZMK keeps a preferred transport, saved in settings. USB wins by default when
+the cable is connected, but `Function + B` toggles it:
+
+- **Charge over USB while typing over Bluetooth**: plug in, hold Function,
+  press B once. The keyboard keeps using the selected BLE profile while
+  charging.
+- Press B again to send over USB. The LED under B is white while USB is the
+  active output.
+- If the selected BLE profile is not connected, ZMK falls back to USB until it
+  reconnects, then uses the preferred BLE again.
 
 ## Local toolchain
 
