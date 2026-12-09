@@ -25,20 +25,35 @@
 
 / {
     macros {
+        bt_device_0: bt_device_0 {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&bt BT_SEL 0>, <&out OUT_BLE>;
+        };
+        bt_device_1: bt_device_1 {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&bt BT_SEL 1>, <&out OUT_BLE>;
+        };
+        bt_device_2: bt_device_2 {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&bt BT_SEL 2>, <&out OUT_BLE>;
+        };
         bt_forget_0: bt_forget_0 {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            bindings = <&bt BT_SEL 0>, <&bt BT_CLR>;
+            bindings = <&bt BT_SEL 0>, <&bt BT_CLR>, <&out OUT_BLE>;
         };
         bt_forget_1: bt_forget_1 {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            bindings = <&bt BT_SEL 1>, <&bt BT_CLR>;
+            bindings = <&bt BT_SEL 1>, <&bt BT_CLR>, <&out OUT_BLE>;
         };
         bt_forget_2: bt_forget_2 {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            bindings = <&bt BT_SEL 2>, <&bt BT_CLR>;
+            bindings = <&bt BT_SEL 2>, <&bt BT_CLR>, <&out OUT_BLE>;
         };
     };
 
@@ -89,9 +104,9 @@
         func_layer {
             display-name = "Function";
             bindings = <
-&bt BT_SEL 0                 &bt BT_SEL 1                 &bt BT_SEL 2                 &trans                       &trans                       &rgb_ug RGB_TOG              &rgb_ug RGB_EFF              &trans                       &kp F7                       &kp F8                       &kp F9                       &trans
+&bt_device_0                 &bt_device_1                 &bt_device_2                 &trans                       &trans                       &rgb_ug RGB_TOG              &rgb_ug RGB_EFF              &trans                       &kp F7                       &kp F8                       &kp F9                       &trans
 &bt_forget_0                 &bt_forget_1                 &bt_forget_2                 &trans                       &trans                       &rgb_ug RGB_TOG              &rgb_ug RGB_EFR              &trans                       &kp F4                       &kp F5                       &kp F6                       &trans
-&trans                       &trans                       &trans                       &trans                       &out OUT_TOG                  &trans                       &kp F1                       &kp F2                       &kp F3                       &trans
+&trans                       &trans                       &trans                       &trans                       &out OUT_USB                  &trans                       &kp F1                       &kp F2                       &kp F3                       &trans
 &trans                       &trans                       &trans                       &trans                       &trans                       &trans
             >;
         };

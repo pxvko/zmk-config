@@ -33,9 +33,9 @@ LCtrl         LAlt          LGui          LShift        ·             ·       
 ## Function
 
 ```
-BT0           BT1           BT2           ·             ·             RGB          ║ RGB eff+      ·             F7            F8            F9            ·           
-forget 0      forget 1      forget 2      ·             ·             RGB          ║ RGB eff-      ·             F4            F5            F6            ·           
-·             ·             ·             ·             USB/BLE      ║ ·             F1            F2            F3            ·           
+BT1           BT2           BT3           ·             ·             RGB          ║ RGB eff+      ·             F7            F8            F9            ·           
+forget 1      forget 2      forget 3      ·             ·             RGB          ║ RGB eff-      ·             F4            F5            F6            ·           
+·             ·             ·             ·             USB          ║ ·             F1            F2            F3            ·           
 ·             ·             ·            ║ ·             ·             ·           
 ```
 
@@ -50,10 +50,10 @@ While the Function layer is held, the LED under the active profile key shows:
 | unpaired (advertising) | fast blue blink |
 | bonded, not connected | slow green blink |
 
-- `Q/W/E` select profile 0/1/2.
-- `A/S/D` forget profile 0/1/2 (select it, drop its bond, then it advertises).
-- `B` toggles the output between USB and Bluetooth. The LED under B is solid
-  white while USB is active; `Q/W/E` show the BLE profile otherwise.
+- `Q/W/E` select Bluetooth device 1/2/3 and switch the output to Bluetooth.
+- `A/S/D` forget device 1/2/3 (select it, drop its bond, then it advertises).
+- `B` selects the USB output. The LED under B is solid white while USB is
+  active; `Q/W/E` show the BLE profile otherwise.
 - The two inner keys in the top two rows toggle the underglow and step the effect.
 
 ## Combos and encoders

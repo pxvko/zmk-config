@@ -33,9 +33,10 @@ Quick summary:
 - 9 layers: Default, Navigation, Numeric, Function, EXTRA 2-6 (empty).
 - Home-row mods on the default layer, layer-taps on the thumbs.
 - Function layer (hold the left-most thumb, layer id 3):
-  - `Q/W/E` select Bluetooth profile 0/1/2
-  - `A/S/D` forget profile 0/1/2 (select it, clear its bond, then it advertises)
-  - `B` toggles the output between USB and Bluetooth
+  - `Q/W/E` select Bluetooth device 1/2/3 and switch the output to Bluetooth
+  - `A/S/D` forget Bluetooth device 1/2/3 (select it, clear its bond; it starts
+    advertising)
+  - `B` selects the USB output
   - inner keys toggle the underglow and step the effect
   - right side is F1-F9
 - Navigation + `B` unlocks ZMK Studio.
@@ -62,15 +63,17 @@ held, so it costs essentially nothing in battery. The mapping is in
 ## USB vs Bluetooth
 
 ZMK keeps a preferred transport, saved in settings. USB wins by default when
-the cable is connected, but `Function + B` toggles it:
+the cable is connected, but the Function layer selects the transport
+explicitly:
 
-- **Charge over USB while typing over Bluetooth**: plug in, hold Function,
-  press B once. The keyboard keeps using the selected BLE profile while
-  charging.
-- Press B again to send over USB. The LED under B is white while USB is the
-  active output.
+- `Q/W/E` select Bluetooth device 1/2/3 **and** switch the output to
+  Bluetooth.
+- `B` selects the USB output. The LED under B is white while USB is active.
+- **Charge over USB while typing over Bluetooth**: after selecting a Bluetooth
+  device the preferred transport is Bluetooth, so plugging the cable in for
+  charging keeps the keyboard on Bluetooth. Press B to send over USB instead.
 - If the selected BLE profile is not connected, ZMK falls back to USB until it
-  reconnects, then uses the preferred BLE again.
+  reconnects, then returns to Bluetooth.
 
 ## Local toolchain
 

@@ -151,6 +151,11 @@ static void stop_showing(void) {
 
 static void refresh_phase(void) {
     if (usb_selected()) {
+        /* Keep showing a Bluetooth switch even while USB is the current
+         * fallback (the BLE link is not ready yet). */
+        if (phase == PHASE_CONNECTING || phase == PHASE_PAIRING) {
+            return;
+        }
         phase = PHASE_USB;
         return;
     }
@@ -295,13 +300,6 @@ static int ble_listener(const zmk_event_t *eh) {
     }
 
     connecting_until = k_uptime_get() + 10000;
-    if (usb_selected()) {
-        phase = PHASE_USB;
-        if (layer_active) {
-            k_work_reschedule(&frame_work, K_MSEC(0));
-        }
-        return ZMK_EV_EVENT_BUBBLE;
-    }
     if (!layer_active) {
         return ZMK_EV_EVENT_BUBBLE;
     }
