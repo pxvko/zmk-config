@@ -55,7 +55,9 @@ white instead.
 | bonded, not connected | slow green blink |
 
 Only one LED is lit, and the LED power rail is only enabled while the layer is
-held, so it costs essentially nothing in battery. The mapping is in
+held, so it costs essentially nothing in battery. If RGB is switched on, the
+indicator yields the strip to the underglow and resumes when RGB is switched
+off again (even while the layer stays held). The mapping is in
 `config/corne_choc_pro.overlay` (`profile-leds = <17 12 11>` for Q/W/E,
 `usb-led = <1>` for B). If a different key lights, adjust those indexes.
 

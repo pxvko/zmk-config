@@ -134,16 +134,16 @@ static void stop_showing(void) {
         return;
     }
 
-    memset(pixels, 0, sizeof(pixels));
-    if (device_is_ready(strip)) {
-        led_strip_update_rgb(strip, pixels, STRIP_LEN);
-    }
-    if (power_owned) {
-        if (HAS_EXT_POWER && !underglow_is_on()) {
+    if (!underglow_is_on()) {
+        memset(pixels, 0, sizeof(pixels));
+        if (device_is_ready(strip)) {
+            led_strip_update_rgb(strip, pixels, STRIP_LEN);
+        }
+        if (power_owned && HAS_EXT_POWER) {
             ext_power_disable(ext_power);
         }
-        power_owned = false;
     }
+    power_owned = false;
     phase = PHASE_OFF;
     linger = false;
     k_work_cancel_delayable(&frame_work);
@@ -196,16 +196,23 @@ static void start_showing(void) {
     if (phase != PHASE_OFF) {
         return;
     }
-    if (!device_is_ready(strip) || underglow_is_on()) {
+    if (!device_is_ready(strip)) {
         return;
     }
-    if (HAS_EXT_POWER) {
-        ext_power_enable(ext_power);
-        power_owned = true;
-    }
+
     phase = PHASE_WAITING;
     tick = 0;
     linger = false;
+
+    /* If the underglow is running, stay dormant and let it own the strip; the
+     * frame loop takes over as soon as it is turned off. */
+    if (!underglow_is_on()) {
+        if (HAS_EXT_POWER) {
+            ext_power_enable(ext_power);
+            power_owned = true;
+        }
+    }
+
     refresh_phase();
     if (phase != PHASE_OFF) {
         k_work_reschedule(&frame_work, K_MSEC(60));
@@ -222,6 +229,18 @@ static void frame_work_handler(struct k_work *work) {
             stop_showing();
             return;
         }
+    }
+
+    if (underglow_is_on()) {
+        /* Yield the strip to the RGB underglow (it drives the same LEDs).
+         * Poll slowly and resume when it is turned off. */
+        power_owned = false;
+        k_work_reschedule(&frame_work, K_MSEC(200));
+        return;
+    }
+    if (!power_owned && HAS_EXT_POWER) {
+        ext_power_enable(ext_power);
+        power_owned = true;
     }
 
     tick++;
