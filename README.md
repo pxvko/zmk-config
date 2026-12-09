@@ -134,9 +134,12 @@ then and what happened to them:
   more battery, which matters more here.
 - **`config/*.conf` extras** - `CONFIG_ZMK_USB_BOOT=y` is enabled in
   `config/corne_choc_pro.conf` for BIOS/UEFI and pre-boot password prompts.
-  Not enabled: `CONFIG_ZMK_POINTING_SMOOTH_SCROLLING=y` (limited Linux benefit,
-  needs `MOVE_*` bindings), `CONFIG_ZMK_RGB_UNDERGLOW_AUTO_OFF_IDLE=y` (RGB is
-  off permanently).
+  After flashing while connected to macOS, unplug and replug the USB cable
+  once: macOS can keep the old HID descriptor cached and accept no keystrokes
+  even though the keys scan. Not enabled:
+  `CONFIG_ZMK_POINTING_SMOOTH_SCROLLING=y` (limited Linux benefit, needs
+  `MOVE_*` bindings), `CONFIG_ZMK_RGB_UNDERGLOW_AUTO_OFF_IDLE=y` (RGB is off
+  permanently).
 
 ## CI
 
