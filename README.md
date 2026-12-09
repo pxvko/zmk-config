@@ -81,11 +81,11 @@ This machine builds locally with:
 
 | Piece | Location |
 | --- | --- |
-| west + Zephyr Python deps | `~/zmk/.venv` (Python 3.11) |
-| Zephyr workspace | `~/zmk` (ZMK v0.3.0, Zephyr 3.5) |
-| Zephyr SDK | `~/zephyr-sdk-0.16.8` |
-| cmake 3.27 | `~/.local/opt/cmake-3.27.9-linux-aarch64` |
-| dtc + ninja | `~/.local/opt/zmk-tools` |
+| west + Zephyr Python deps | `~/Projects/corne-choc-pro/zmk/.venv` (Python 3.11) |
+| Zephyr workspace | `~/Projects/corne-choc-pro/zmk` (ZMK v0.3.0, Zephyr 3.5) |
+| Zephyr SDK | `~/Projects/corne-choc-pro/zephyr-sdk-0.16.8` |
+| cmake 3.27 | `~/Projects/corne-choc-pro/tools/cmake-3.27.9` |
+| dtc + ninja | `~/Projects/corne-choc-pro/tools/zmk-tools` |
 
 The workspace is a normal ZMK west workspace created from this repo's
 `config/west.yml`; no global installation is required. The repo itself is
@@ -100,8 +100,8 @@ passed as `ZMK_EXTRA_MODULES` (it provides the board and the `zephyr/` module).
 
 Outputs:
 
-- `~/zmk/build/5col-left/zephyr/zmk.uf2`
-- `~/zmk/build/5col-right/zephyr/zmk.uf2`
+- `~/Projects/corne-choc-pro/zmk/build/5col-left/zephyr/zmk.uf2`
+- `~/Projects/corne-choc-pro/zmk/build/5col-right/zephyr/zmk.uf2`
 
 ## Flash
 
@@ -109,8 +109,8 @@ Put a half into the UF2 bootloader by double-tapping its reset button, wait
 for the `KEEBART` drive, then:
 
 ```sh
-./flash.sh ~/zmk/build/5col-left/zephyr/zmk.uf2
-./flash.sh ~/zmk/build/5col-right/zephyr/zmk.uf2
+./flash.sh ~/Projects/corne-choc-pro/zmk/build/5col-left/zephyr/zmk.uf2
+./flash.sh ~/Projects/corne-choc-pro/zmk/build/5col-right/zephyr/zmk.uf2
 ```
 
 Flash matching firmware to both halves. There is intentionally no bootloader

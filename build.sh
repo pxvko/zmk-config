@@ -7,11 +7,12 @@
 #
 set -euo pipefail
 
-CONFIG="$HOME/zmk-config"
-WORKSPACE="$HOME/zmk"
+CONFIG="$HOME/Projects/corne-choc-pro/zmk-config"
+WORKSPACE="$HOME/Projects/corne-choc-pro/zmk"
+TOOLS="$HOME/Projects/corne-choc-pro/tools"
 
-export PATH="$HOME/.local/opt/cmake-3.27.9-linux-aarch64/bin:$WORKSPACE/.venv/bin:$HOME/.local/opt/zmk-tools/usr/bin:$PATH"
-export ZEPHYR_SDK_INSTALL_DIR="$HOME/zephyr-sdk-0.16.8"
+export PATH="$TOOLS/cmake-3.27.9/bin:$WORKSPACE/.venv/bin:$TOOLS/zmk-tools/usr/bin:$PATH"
+export ZEPHYR_SDK_INSTALL_DIR="$HOME/Projects/corne-choc-pro/zephyr-sdk-0.16.8"
 export ZEPHYR_BASE="$WORKSPACE/zephyr"
 
 PRISTINE=""
