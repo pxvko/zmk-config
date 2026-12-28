@@ -12,6 +12,8 @@
         profile-leds = <17 12 11>;   /* Q, W, E on the left half */
         usb-led = <1>;              /* B */
         usb-color = <0xFFFFFF>;
+        caps-led = <15>;            /* Z */
+        caps-color = <0xFF00FF>;
         brightness = <20>;
     };
 };

@@ -20,6 +20,7 @@ white instead.
 | State | LED |
 | --- | --- |
 | USB active | B solid white |
+| Caps Lock on (layer held) | Z solid magenta, alongside the active B/profile LED |
 | connected (BLE) | solid green |
 | switching / connecting | pulsing amber |
 | unpaired (advertising) | fast blue blink |
@@ -27,6 +28,7 @@ white instead.
 
 - `Q/W/E` select Bluetooth device 1/2/3 **and** switch the output to Bluetooth.
 - `A/S/D` forget device 1/2/3 (select it, drop its bond, then it advertises).
+- `Z` toggles Caps Lock; its LED is solid magenta while Caps Lock is on.
 - `B` selects the USB output.
 - The two inner keys in the top two rows toggle the underglow and step the effect.
 - The right side is F1–F9.

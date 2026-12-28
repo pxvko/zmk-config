@@ -23,6 +23,16 @@ properties:
     default: 0xFFFFFF
     description: Solid color while USB is the active output (0xRRGGBB).
 
+  caps-led:
+    type: int
+    default: 15
+    description: LED chain index for the Caps Lock indicator (Z on the left half).
+
+  caps-color:
+    type: int
+    default: 0xFF00FF
+    description: Solid color while host Caps Lock is on (0xRRGGBB).
+
   brightness:
     type: int
     default: 20

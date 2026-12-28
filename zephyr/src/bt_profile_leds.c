@@ -9,6 +9,9 @@
  *   - slow blink   bonded but not connected
  *
  * The strip is only powered while the indicator is shown.
+ *
+ * The Caps Lock key LED (caps-led) is also lit in caps-color while the host
+ * reports Caps Lock on via the HID LED output report.
  */
 
 #define DT_DRV_COMPAT zmk_bt_profile_leds
@@ -28,6 +31,9 @@
 #include <zmk/events/ble_active_profile_changed.h>
 #include <zmk/events/layer_state_changed.h>
 #include <zmk/rgb_underglow.h>
+#if IS_ENABLED(CONFIG_ZMK_HID_INDICATORS)
+#include <zmk/hid_indicators.h>
+#endif
 
 LOG_MODULE_DECLARE(zmk, CONFIG_ZMK_LOG_LEVEL);
 
@@ -47,6 +53,8 @@ static const uint32_t profile_leds[] = DT_PROP(NODE, profile_leds);
 #define COLOR_WAITING DT_PROP(NODE, waiting_color)
 #define USB_LED DT_PROP(NODE, usb_led)
 #define COLOR_USB DT_PROP(NODE, usb_color)
+#define CAPS_LED DT_PROP(NODE, caps_led)
+#define COLOR_CAPS DT_PROP(NODE, caps_color)
 
 #define STRIP_LEN DT_PROP(STRIP_NODE, chain_length)
 
@@ -114,10 +122,22 @@ static bool usb_selected(void) {
     return zmk_endpoints_selected().transport == ZMK_TRANSPORT_USB;
 }
 
+static bool caps_lock_on(void) {
+#if IS_ENABLED(CONFIG_ZMK_HID_INDICATORS)
+    /* HID LED report bits: 0 Num Lock, 1 Caps Lock, 2 Scroll Lock. */
+    return (zmk_hid_indicators_get_current_profile() & BIT(1)) != 0;
+#else
+    return false;
+#endif
+}
+
 static void write_led(int led, uint32_t color, uint8_t pattern) {
     memset(pixels, 0, sizeof(pixels));
     if (led >= 0 && led < STRIP_LEN) {
         pixels[led] = scaled_color(color, (uint8_t)(MAX_BRIGHTNESS * pattern / 100));
+    }
+    if (caps_lock_on() && CAPS_LED >= 0 && CAPS_LED < STRIP_LEN) {
+        pixels[CAPS_LED] = scaled_color(COLOR_CAPS, MAX_BRIGHTNESS);
     }
     if (device_is_ready(strip)) {
         led_strip_update_rgb(strip, pixels, STRIP_LEN);

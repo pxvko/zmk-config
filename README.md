@@ -34,6 +34,7 @@ See **[docs/keymap.md](docs/keymap.md)** for the graphical layer reference.
 - Function layer (hold the left-most thumb, layer id 3):
   - `Q/W/E` select Bluetooth device 1/2/3 **and** switch the output to Bluetooth
   - `A/S/D` forget device 1/2/3 (select it, clear its bond; it starts advertising)
+  - `Z` toggles Caps Lock; its LED is solid magenta while Caps Lock is on
   - `B` selects the USB output
   - inner keys toggle the underglow and step the effect
   - right side is F1-F9
@@ -49,17 +50,20 @@ white instead.
 | State | LED |
 | --- | --- |
 | USB active | B solid white |
+| Caps Lock on (layer held) | Z solid magenta, alongside the active B/profile LED |
 | connected (BLE) | solid green |
 | switching / connecting | pulsing amber |
 | unpaired (advertising) | fast blue blink |
 | bonded, not connected | slow green blink |
 
-Only one LED is lit, and the LED power rail is only enabled while the layer is
-held, so it costs essentially nothing in battery. If RGB is switched on, the
-indicator yields the strip to the underglow and resumes when RGB is switched
-off again (even while the layer stays held). The mapping is in
-`config/corne_choc_pro.overlay` (`profile-leds = <17 12 11>` for Q/W/E,
-`usb-led = <1>` for B). If a different key lights, adjust those indexes.
+The LED power rail is only enabled while the layer is held, so the indicator
+costs essentially nothing in battery. The Caps Lock LED comes from the host's
+HID LED output report (`CONFIG_ZMK_HID_INDICATORS=y`) and is shown in addition
+to the USB/Bluetooth LED. If RGB is switched on, the indicator yields the strip
+to the underglow and resumes when RGB is switched off again (even while the
+layer stays held). The mapping is in `config/corne_choc_pro.overlay`
+(`profile-leds = <17 12 11>` for Q/W/E, `usb-led = <1>` for B, `caps-led = <15>`
+for Z). If a different key lights, adjust those indexes.
 
 ## USB vs Bluetooth
 
