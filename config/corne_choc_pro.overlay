@@ -1,19 +1,23 @@
 /*
- * Bluetooth profile indicator.
+ * Function-layer indicators.
  *
  * While the Function layer is held, the LED under Q/W/E shows the active
- * profile: solid = connected, pulsing = connecting, fast blink = unpaired,
- * slow blink = bonded but not connected.
+ * Bluetooth profile: solid = connected, pulsing = connecting,
+ * fast blink = unpaired, slow blink = bonded but not connected.
+ * Z shows Caps Lock (magenta), and T shows the Debian home-row overlay (red).
  */
 / {
     bt_profile_leds: bt_profile_leds {
         compatible = "zmk,bt-profile-leds";
-        layer = <3>;
+        layer = <4>;
         profile-leds = <17 12 11>;   /* Q, W, E on the left half */
         usb-led = <1>;              /* B */
         usb-color = <0xFFFFFF>;
         caps-led = <15>;            /* Z */
         caps-color = <0xFF00FF>;
+        flavor-layer = <1>;
+        flavor-led = <9>;           /* T (verify LED chain index) */
+        flavor-color = <0xFF0000>;
         brightness = <20>;
     };
 };

@@ -8,6 +8,21 @@ properties:
     required: true
     description: Layer id (not index) that shows the indicator while active.
 
+  flavor-layer:
+    type: int
+    required: true
+    description: Layer id whose active state is shown on flavor-led.
+
+  flavor-led:
+    type: int
+    required: true
+    description: LED chain index for the alternate-flavor indicator (T on the left half).
+
+  flavor-color:
+    type: int
+    default: 0xFF0000
+    description: Solid color while the alternate-flavor layer is active (0xRRGGBB).
+
   profile-leds:
     type: array
     required: true

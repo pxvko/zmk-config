@@ -1,5 +1,5 @@
 /*
- * Bluetooth profile LED indicator.
+ * Function-layer LED indicators.
  *
  * While the configured layer is held, one LED of the underglow strip shows the
  * active Bluetooth profile:
@@ -11,7 +11,8 @@
  * The strip is only powered while the indicator is shown.
  *
  * The Caps Lock key LED (caps-led) is also lit in caps-color while the host
- * reports Caps Lock on via the HID LED output report.
+ * reports Caps Lock on via the HID LED output report. When the alternate
+ * flavor layer (flavor-layer) is active, flavor-led is lit in flavor-color.
  */
 
 #define DT_DRV_COMPAT zmk_bt_profile_leds
@@ -55,6 +56,9 @@ static const uint32_t profile_leds[] = DT_PROP(NODE, profile_leds);
 #define COLOR_USB DT_PROP(NODE, usb_color)
 #define CAPS_LED DT_PROP(NODE, caps_led)
 #define COLOR_CAPS DT_PROP(NODE, caps_color)
+#define FLAVOR_LAYER_ID DT_PROP(NODE, flavor_layer)
+#define FLAVOR_LED DT_PROP(NODE, flavor_led)
+#define COLOR_FLAVOR DT_PROP(NODE, flavor_color)
 
 #define STRIP_LEN DT_PROP(STRIP_NODE, chain_length)
 
@@ -80,6 +84,7 @@ enum phase {
 
 static enum phase phase = PHASE_OFF;
 static bool layer_active;
+static bool flavor_active;
 static bool power_owned;
 static bool linger;
 static int64_t linger_until;
@@ -138,6 +143,9 @@ static void write_led(int led, uint32_t color, uint8_t pattern) {
     }
     if (caps_lock_on() && CAPS_LED >= 0 && CAPS_LED < STRIP_LEN) {
         pixels[CAPS_LED] = scaled_color(COLOR_CAPS, MAX_BRIGHTNESS);
+    }
+    if (flavor_active && FLAVOR_LED >= 0 && FLAVOR_LED < STRIP_LEN) {
+        pixels[FLAVOR_LED] = scaled_color(COLOR_FLAVOR, MAX_BRIGHTNESS);
     }
     if (device_is_ready(strip)) {
         led_strip_update_rgb(strip, pixels, STRIP_LEN);
@@ -308,7 +316,16 @@ static void frame_work_handler(struct k_work *work) {
 static int layer_listener(const zmk_event_t *eh) {
     const struct zmk_layer_state_changed *ev = as_zmk_layer_state_changed(eh);
 
-    if (ev == NULL || ev->layer != LAYER_ID) {
+    if (ev == NULL) {
+        return ZMK_EV_EVENT_BUBBLE;
+    }
+
+    if (ev->layer == FLAVOR_LAYER_ID) {
+        flavor_active = ev->state;
+        return ZMK_EV_EVENT_BUBBLE;
+    }
+
+    if (ev->layer != LAYER_ID) {
         return ZMK_EV_EVENT_BUBBLE;
     }
 

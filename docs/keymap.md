@@ -7,9 +7,13 @@ keymap captured before the conversion is in `backups/`.
 
 ![Corne Choc Pro keymap](keymap.svg)
 
-The diagram shows the four used layers. EXTRA 2–6 (layers 4–8) are empty and
-available for ZMK Studio or future use. Layer ids: Default 0, Navigation 1,
-Numeric 2, Function 3.
+On the Numeric layer the home-row `A/S/D/F` positions are transparent, so they
+inherit the active base layer's mod-taps (including the Debian `F13` override).
+
+The diagram shows the four regular layers. The Debian overlay (layer 1) is not
+drawn; it only changes the Default layer's `D` and `K` holds to `F13`. EXTRA 2–6
+(layers 5–9) are empty and available for ZMK Studio or future use. Layer ids:
+Default 0, Debian 1, Navigation 2, Numeric 3, Function 4.
 
 ## Function layer
 
@@ -21,6 +25,7 @@ white instead.
 | --- | --- |
 | USB active | B solid white |
 | Caps Lock on (layer held) | Z solid magenta, alongside the active B/profile LED |
+| Debian overlay active (layer held) | T solid red, alongside the active B/profile LED |
 | connected (BLE) | solid green |
 | switching / connecting | pulsing amber |
 | unpaired (advertising) | fast blue blink |
@@ -29,6 +34,7 @@ white instead.
 - `Q/W/E` select Bluetooth device 1/2/3 **and** switch the output to Bluetooth.
 - `A/S/D` forget device 1/2/3 (select it, drop its bond, then it advertises).
 - `Z` toggles Caps Lock; its LED is solid magenta while Caps Lock is on.
+- `T` toggles the Debian overlay; its LED is solid red while the overlay is active.
 - `B` selects the USB output.
 - The two inner keys in the top two rows toggle the underglow and step the effect.
 - The right side is F1–F9.

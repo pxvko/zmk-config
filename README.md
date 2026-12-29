@@ -15,8 +15,8 @@ matrix offset.
 
 | Path | Purpose |
 | --- | --- |
-| `config/corne_choc_pro.keymap` | The keymap: 9 layers x 40 keys, macros, combos. |
-| `config/corne_choc_pro.overlay` | Devicetree node for the Bluetooth profile LEDs. |
+| `config/corne_choc_pro.keymap` | The keymap: 10 layers x 40 keys, macros, combos. |
+| `config/corne_choc_pro.overlay` | Devicetree node for the Bluetooth profile and Debian flavor LEDs. |
 | `config/corne_choc_pro.conf` | USB boot protocol (BIOS/UEFI). |
 | `boards/arm/corne_choc_pro/` | 5-column board, physical layout, right-half matrix offset. |
 | `zephyr/` | The repo's Zephyr module: Bluetooth profile LED driver + Kconfig. |
@@ -29,12 +29,17 @@ matrix offset.
 
 See **[docs/keymap.md](docs/keymap.md)** for the graphical layer reference.
 
-- 9 layers: Default, Navigation, Numeric, Function, EXTRA 2-6 (empty).
+- 10 layers: Default, Debian, Navigation, Numeric, Function, EXTRA 2-6 (empty).
 - Home-row mods on the default layer, layer-taps on the thumbs.
-- Function layer (hold the left-most thumb, layer id 3):
+- Debian layer (layer id 1) overlays the default home row: holding `D`/`K`
+  sends `F13` instead of `LGUI`/`RGUI` (tap still types `D`/`K`).
+- Numeric layer leaves `A/S/D/F` transparent so they inherit the active
+  base-layer mod-taps (including the Debian override).
+- Function layer (hold the left-most thumb, layer id 4):
   - `Q/W/E` select Bluetooth device 1/2/3 **and** switch the output to Bluetooth
   - `A/S/D` forget device 1/2/3 (select it, clear its bond; it starts advertising)
   - `Z` toggles Caps Lock; its LED is solid magenta while Caps Lock is on
+  - `T` toggles the Debian overlay; its LED is solid red while the overlay is active
   - `B` selects the USB output
   - inner keys toggle the underglow and step the effect
   - right side is F1-F9
@@ -51,6 +56,7 @@ white instead.
 | --- | --- |
 | USB active | B solid white |
 | Caps Lock on (layer held) | Z solid magenta, alongside the active B/profile LED |
+| Debian overlay active (layer held) | T solid red, alongside the active B/profile LED |
 | connected (BLE) | solid green |
 | switching / connecting | pulsing amber |
 | unpaired (advertising) | fast blue blink |
@@ -59,11 +65,38 @@ white instead.
 The LED power rail is only enabled while the layer is held, so the indicator
 costs essentially nothing in battery. The Caps Lock LED comes from the host's
 HID LED output report (`CONFIG_ZMK_HID_INDICATORS=y`) and is shown in addition
-to the USB/Bluetooth LED. If RGB is switched on, the indicator yields the strip
+to the USB/Bluetooth LED. The Debian overlay LED is shown in addition too. If RGB is switched on, the indicator yields the strip
 to the underglow and resumes when RGB is switched off again (even while the
 layer stays held). The mapping is in `config/corne_choc_pro.overlay`
 (`profile-leds = <17 12 11>` for Q/W/E, `usb-led = <1>` for B, `caps-led = <15>`
 for Z). If a different key lights, adjust those indexes.
+
+## Debian flavor overlay
+
+The `Debian` layer exists for Android's Linux Terminal, where Android intercepts
+the real Super/Meta key before it reaches Debian. Holding `D` or `K` sends `F13`
+(which Android passes through); on the Debian guest, `keyd` maps it to left Super:
+
+```ini
+# /etc/keyd/default.conf
+[ids]
+*
+
+[main]
+f13 = leftmeta
+```
+
+```sh
+sudo apt install keyd
+sudo systemctl enable --now keyd   # if not already enabled
+sudo keyd reload
+```
+
+Sway's default `$mod` is `Mod4`, so Super shortcuts work once `keyd` is running.
+Toggle the overlay with Function+`T`; the LED under `T` is solid red while it is
+active (only while Function is held, like the Bluetooth indicators). The layer
+state is RAM-only: after a keyboard power cycle the default home rows return
+until you press Function+`T` again.
 
 ## USB vs Bluetooth
 

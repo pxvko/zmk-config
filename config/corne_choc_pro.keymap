@@ -63,7 +63,7 @@
         MiddleClick {
             bindings = <&mkp MCLK>;
             key-positions = <37 38>;
-            layers = <1>;
+            layers = <2>;
         };
     };
 
@@ -76,9 +76,19 @@
 &mt ESCAPE Q                 &mt LEFT_BRACKET W           &kp E                        &mt RIGHT_BRACKET R          &kp T                        &kp C_BRIGHTNESS_INC         &kp C_VOLUME_UP              &mt BACKSLASH Y              &mt LEFT_PARENTHESIS U       &kp I                        &mt RIGHT_PARENTHESIS O      &mt MINUS P
 &mt RIGHT_CONTROL A          &mt LEFT_ALT S               &mt LEFT_GUI D               &mt LEFT_SHIFT F             &kp G                        &kp C_BRIGHTNESS_DEC         &kp C_VOLUME_DOWN            &kp H                        &mt RIGHT_SHIFT J            &mt RIGHT_GUI K              &mt LEFT_ALT L               &mt SINGLE_QUOTE SEMICOLON
 &mt GRAVE Z                  &kp X                        &kp C                        &kp V                        &kp B                        &kp N                        &mt NUMBER_1 M               &mt NUMBER_2 COMMA           &mt NUMBER_3 PERIOD          &mt RIGHT_CONTROL SLASH
-&mo 3                        &lt 2 TAB                    &mo 1                        &mt RETURN SPACE             &kp BACKSPACE                &none
+&mo 4                        &lt 3 TAB                    &mo 2                        &mt RETURN SPACE             &kp BACKSPACE                &none
             >;
             sensor-bindings = <&inc_dec_kp C_VOL_DN C_VOL_UP &inc_dec_kp PG_UP PG_DN &inc_dec_kp C_PREV C_NEXT &inc_dec_kp C_BRI_DN C_BRI_UP>;
+        };
+
+        debian_layer {
+            display-name = "Debian";
+            bindings = <
+&trans                       &trans                       &trans                       &trans                       &trans                       &trans                       &trans                       &trans                       &trans                       &trans                       &trans                       &trans
+&trans                       &trans                       &mt F13 D                    &trans                       &trans                       &trans                       &trans                       &trans                       &trans                       &mt F13 K                    &trans                       &trans
+&trans                       &trans                       &trans                       &trans                       &trans                       &trans                       &trans                       &trans                       &trans                       &trans
+&trans                       &trans                       &trans                       &trans                       &trans                       &trans
+            >;
         };
 
         nav_layer {
@@ -95,7 +105,7 @@
             display-name = "Numeric";
             bindings = <
 &kp RETURN                   &trans                       &trans                       &trans                       &trans                       &trans                       &trans                       &kp BACKSLASH                &mt RS(NUMBER_7) NUMBER_7    &mt RS(NUMBER_8) NUMBER_8    &mt RS(NUMBER_9) NUMBER_9    &mt KP_EQUAL KP_MINUS
-&kp LEFT_CONTROL             &kp LEFT_ALT                 &kp LEFT_GUI                 &kp LEFT_SHIFT               &trans                       &trans                       &trans                       &trans                       &mt RS(NUMBER_4) NUMBER_4    &mt RS(NUMBER_5) NUMBER_5    &mt RS(NUMBER_6) NUMBER_6    &kp KP_PLUS
+&trans                       &trans                       &trans                       &trans                       &trans                       &trans                       &trans                       &trans                       &mt RS(NUMBER_4) NUMBER_4    &mt RS(NUMBER_5) NUMBER_5    &mt RS(NUMBER_6) NUMBER_6    &kp KP_PLUS
 &trans                       &trans                       &trans                       &trans                       &trans                       &trans                       &mt RS(NUMBER_1) NUMBER_1    &mt RS(NUMBER_2) NUMBER_2    &mt RS(NUMBER_3) NUMBER_3    &kp PERIOD
 &trans                       &trans                       &trans                       &mt RETURN NUMBER_0          &trans                       &trans
             >;
@@ -104,7 +114,7 @@
         func_layer {
             display-name = "Function";
             bindings = <
-&bt_device_0                 &bt_device_1                 &bt_device_2                 &trans                       &trans                       &rgb_ug RGB_TOG              &rgb_ug RGB_EFF              &trans                       &kp F7                       &kp F8                       &kp F9                       &trans
+&bt_device_0                 &bt_device_1                 &bt_device_2                 &trans                       &tog 1                       &rgb_ug RGB_TOG              &rgb_ug RGB_EFF              &trans                       &kp F7                       &kp F8                       &kp F9                       &trans
 &bt_forget_0                 &bt_forget_1                 &bt_forget_2                 &trans                       &trans                       &rgb_ug RGB_TOG              &rgb_ug RGB_EFR              &trans                       &kp F4                       &kp F5                       &kp F6                       &trans
 &kp CLCK                       &trans                       &trans                       &trans                       &out OUT_USB                  &trans                       &kp F1                       &kp F2                       &kp F3                       &trans
 &trans                       &trans                       &trans                       &trans                       &trans                       &trans
