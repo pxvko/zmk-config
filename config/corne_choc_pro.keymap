@@ -81,11 +81,12 @@
             sensor-bindings = <&inc_dec_kp C_VOL_DN C_VOL_UP &inc_dec_kp PG_UP PG_DN &inc_dec_kp C_PREV C_NEXT &inc_dec_kp C_BRI_DN C_BRI_UP>;
         };
 
+        /* Android's Linux Terminal drops F13, so use F12 as the Super proxy. */
         debian_layer {
             display-name = "Debian";
             bindings = <
 &trans                       &trans                       &trans                       &trans                       &trans                       &trans                       &trans                       &trans                       &trans                       &trans                       &trans                       &trans
-&trans                       &trans                       &mt F13 D                    &trans                       &trans                       &trans                       &trans                       &trans                       &trans                       &mt F13 K                    &trans                       &trans
+&trans                       &trans                       &mt F12 D                    &trans                       &trans                       &trans                       &trans                       &trans                       &trans                       &mt F12 K                    &trans                       &trans
 &trans                       &trans                       &trans                       &trans                       &trans                       &trans                       &trans                       &trans                       &trans                       &trans
 &trans                       &trans                       &trans                       &trans                       &trans                       &trans
             >;

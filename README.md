@@ -32,7 +32,7 @@ See **[docs/keymap.md](docs/keymap.md)** for the graphical layer reference.
 - 10 layers: Default, Debian, Navigation, Numeric, Function, EXTRA 2-6 (empty).
 - Home-row mods on the default layer, layer-taps on the thumbs.
 - Debian layer (layer id 1) overlays the default home row: holding `D`/`K`
-  sends `F13` instead of `LGUI`/`RGUI` (tap still types `D`/`K`).
+  sends `F12` instead of `LGUI`/`RGUI` (tap still types `D`/`K`).
 - Numeric layer leaves `A/S/D/F` transparent so they inherit the active
   base-layer mod-taps (including the Debian override).
 - Function layer (hold the left-most thumb, layer id 4):
@@ -74,7 +74,7 @@ for Z). If a different key lights, adjust those indexes.
 ## Debian flavor overlay
 
 The `Debian` layer exists for Android's Linux Terminal, where Android intercepts
-the real Super/Meta key before it reaches Debian. Holding `D` or `K` sends `F13`
+the real Super/Meta key before it reaches Debian. Holding `D` or `K` sends `F12`
 (which Android passes through); on the Debian guest, `keyd` maps it to left Super:
 
 ```ini
@@ -83,7 +83,7 @@ the real Super/Meta key before it reaches Debian. Holding `D` or `K` sends `F13`
 *
 
 [main]
-f13 = leftmeta
+f12 = leftmeta
 ```
 
 ```sh
