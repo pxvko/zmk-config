@@ -16,7 +16,7 @@
         caps-led = <15>;            /* Z */
         caps-color = <0xFF00FF>;
         flavor-layer = <1>;
-        flavor-led = <9>;           /* T (verify LED chain index) */
+        flavor-led = <3>;           /* T */
         flavor-color = <0xFF0000>;
         brightness = <20>;
     };
