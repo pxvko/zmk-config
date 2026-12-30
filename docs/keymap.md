@@ -9,9 +9,11 @@ keymap captured before the conversion is in `backups/`.
 
 On the Numeric layer the home-row `A/S/D/F` positions are transparent, so they
 inherit the active base layer's mod-taps (including the Debian `F12` override).
+The `P` long-press uses regular `EQUAL`; `KP_EQUAL` does not produce `=` in Debian.
 
 The diagram shows the four regular layers. The Debian overlay (layer 1) is not
-drawn; it only changes the Default layer's `D` and `K` holds to `F12`. EXTRA 2–6
+drawn; it changes the Default layer holds `D`/`K` → `F12`, `A`/`/` → `F11`,
+`S`/`L` → `F10`. EXTRA 2–6
 (layers 5–9) are empty and available for ZMK Studio or future use. Layer ids:
 Default 0, Debian 1, Navigation 2, Numeric 3, Function 4.
 

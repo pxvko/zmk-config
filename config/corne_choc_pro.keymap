@@ -81,13 +81,13 @@
             sensor-bindings = <&inc_dec_kp C_VOL_DN C_VOL_UP &inc_dec_kp PG_UP PG_DN &inc_dec_kp C_PREV C_NEXT &inc_dec_kp C_BRI_DN C_BRI_UP>;
         };
 
-        /* Android's Linux Terminal drops F13, so use F12 as the Super proxy. */
+        /* Android's Linux Terminal drops F13; F10-F12 proxy Alt/Ctrl/Super. */
         debian_layer {
             display-name = "Debian";
             bindings = <
 &trans                       &trans                       &trans                       &trans                       &trans                       &trans                       &trans                       &trans                       &trans                       &trans                       &trans                       &trans
-&trans                       &trans                       &mt F12 D                    &trans                       &trans                       &trans                       &trans                       &trans                       &trans                       &mt F12 K                    &trans                       &trans
-&trans                       &trans                       &trans                       &trans                       &trans                       &trans                       &trans                       &trans                       &trans                       &trans
+&mt F11 A                    &mt F10 S                    &mt F12 D                    &trans                       &trans                       &trans                       &trans                       &trans                       &trans                       &mt F12 K                    &mt F10 L                    &trans
+&trans                       &trans                       &trans                       &trans                       &trans                       &trans                       &trans                       &trans                       &trans                       &mt F11 SLASH
 &trans                       &trans                       &trans                       &trans                       &trans                       &trans
             >;
         };
@@ -102,10 +102,11 @@
             >;
         };
 
+        /* P hold uses regular EQUAL; KP_EQUAL does not type '=' in Debian. */
         num_layer {
             display-name = "Numeric";
             bindings = <
-&kp RETURN                   &trans                       &trans                       &trans                       &trans                       &trans                       &trans                       &kp BACKSLASH                &mt RS(NUMBER_7) NUMBER_7    &mt RS(NUMBER_8) NUMBER_8    &mt RS(NUMBER_9) NUMBER_9    &mt KP_EQUAL KP_MINUS
+&kp RETURN                   &trans                       &trans                       &trans                       &trans                       &trans                       &trans                       &kp BACKSLASH                &mt RS(NUMBER_7) NUMBER_7    &mt RS(NUMBER_8) NUMBER_8    &mt RS(NUMBER_9) NUMBER_9    &mt EQUAL KP_MINUS
 &trans                       &trans                       &trans                       &trans                       &trans                       &trans                       &trans                       &trans                       &mt RS(NUMBER_4) NUMBER_4    &mt RS(NUMBER_5) NUMBER_5    &mt RS(NUMBER_6) NUMBER_6    &kp KP_PLUS
 &trans                       &trans                       &trans                       &trans                       &trans                       &trans                       &mt RS(NUMBER_1) NUMBER_1    &mt RS(NUMBER_2) NUMBER_2    &mt RS(NUMBER_3) NUMBER_3    &kp PERIOD
 &trans                       &trans                       &trans                       &mt RETURN NUMBER_0          &trans                       &trans
